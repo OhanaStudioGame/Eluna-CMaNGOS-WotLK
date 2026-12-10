@@ -420,7 +420,7 @@ void WorldSession::HandleGossipSelectOptionOpcode(WorldPacket& recv_data)
 
         // used by eluna
         if (Eluna* e = GetPlayer()->GetEluna())
-            e->HandleGossipSelectOption(GetPlayer(), nullptr, GetPlayer()->GetPlayerMenu()->GossipOptionSender(gossipListId), GetPlayer()->GetPlayerMenu()->GossipOptionAction(gossipListId), code);
+            e->HandleGossipSelectOption(GetPlayer(), menuId, GetPlayer()->GetPlayerMenu()->GossipOptionSender(gossipListId), GetPlayer()->GetPlayerMenu()->GossipOptionAction(gossipListId), code);
     }
 #endif
 }

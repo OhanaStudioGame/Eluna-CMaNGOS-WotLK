@@ -254,10 +254,19 @@ bool SessionAnticheat::ReadAddonInfo(WorldPacket *authSession, WorldPacket &out)
         // fingerprint or this addon isnt involved in it, send normal data...
         if (!flagsWritten)
         {
-            out << addon.flags;
+            uint8 flags = addon.flags;
+
+            // A fresh client has no .pub key file for Blizzard addons yet and reports flags 0.
+            // Send the Blizzard public key so the client stores it and can verify the addon
+            // signature; otherwise secure Blizzard addons (e.g. Blizzard_TimeManager) are
+            // treated as untrusted and taint the default UI.
+            if (!flags && addon.name.rfind("Blizzard_", 0) == 0)
+                flags = 1;
+
+            out << flags;
 
             // if there is data, verify it, and update if necessary
-            if (!!addon.flags)
+            if (!!flags)
             {
                 const uint8 sendData = addon.moduluscrc == correctModulusCRC ? 0 : 1;   // standard addon CRC
 
@@ -266,8 +275,7 @@ bool SessionAnticheat::ReadAddonInfo(WorldPacket *authSession, WorldPacket &out)
                 if (sendData)
                     out.append(modulus, sizeof(modulus));
 
-                if (!!addon.flags)
-                    out << static_cast<uint32>(0);
+                out << static_cast<uint32>(0);
             }
         }
 
