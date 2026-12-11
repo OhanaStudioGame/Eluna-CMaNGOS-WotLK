@@ -26,6 +26,7 @@ CREATE TABLE realmd.realmd_db_version            LIKE wotlkrealmd.realmd_db_vers
 CREATE TABLE realmd.account                      LIKE wotlkrealmd.account;
 CREATE TABLE realmd.account_banned               LIKE wotlkrealmd.account_banned;
 CREATE TABLE realmd.account_logons               LIKE wotlkrealmd.account_logons;
+CREATE TABLE realmd.account_raf                  LIKE wotlkrealmd.account_raf;
 CREATE TABLE realmd.ip_banned                    LIKE wotlkrealmd.ip_banned;
 CREATE TABLE realmd.realmcharacters              LIKE wotlkrealmd.realmcharacters;
 CREATE TABLE realmd.realmlist                    LIKE wotlkrealmd.realmlist;
@@ -39,6 +40,7 @@ INSERT INTO realmd.realmd_db_version            SELECT * FROM wotlkrealmd.realmd
 INSERT INTO realmd.account                      SELECT * FROM wotlkrealmd.account;
 INSERT INTO realmd.account_banned               SELECT * FROM wotlkrealmd.account_banned;
 INSERT INTO realmd.account_logons               SELECT * FROM wotlkrealmd.account_logons;
+INSERT INTO realmd.account_raf                  SELECT * FROM wotlkrealmd.account_raf;
 INSERT INTO realmd.ip_banned                    SELECT * FROM wotlkrealmd.ip_banned;
 INSERT INTO realmd.system_fingerprint_usage     SELECT * FROM wotlkrealmd.system_fingerprint_usage;
 INSERT INTO realmd.antispam_replacement         SELECT * FROM wotlkrealmd.antispam_replacement;
